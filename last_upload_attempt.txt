@@ -1,0 +1,49 @@
+Discovering manifests from: https://api.atomics.ws/embed/movie/80646
+Saved HTML to /Users/tomkoptel/work/samples/nav3-recipes/scrapper/last_page.html
+Page title: Чужой: Земля (1 сезон) - 1 серия
+Detected 3 manifest URL(s):
+  01. https://hye1eaipby4w.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUMmXGKiyaYr0GKBQ/HiE9RmOwShq1RmL1zvLakrXpOrZvjBKpkGb5RGL1RryeSBXekpSfHB1eFBKezGQaRrOrkhA1khwrHtA9RGA1SvkvkGOrRhDcRhseOrZ1jmXpz2A4k2EcRiA3k2b3RpSfKmw9kBD2krSwRhDxSiA2zmLaOoA9RBq1kBw2RvR3FA==
+  02. https://fazhzcezbdj.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUHm5wSWQIzBEuMBk1Fh90jBE3kBb5kvLGkGwrPC1vSi49RBD1kBE0RhRrHiE9RmOwShq1RmL1zvLakrXpOrZvjBKpkGb5RGL1RryeSBXekpSfHB1eFBKezGQaRrOrkhA1khwrHtA9RGA1SvkvkGOrRhDcRhseOrZ1jmXpz2A4k2EcRiA3k2b3RpSfKmw9kBD2krSwRhDxSiA2zmLa
+  03. https://fazhzcezbdj.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUHm5wSWQIKvLuMBk1Fh9fKmw9kBD2krSwRhDxSiA2zmLaOoA9RBq1kBw2RvR3FnS4YmkwMv0xRhb1RBAcRaSfzB0xzrswkGbxzvypRvL2zmLrHiR9k2L3kBwGRvbaSmyeRmb2OrZJjmb5k2yvFhLazrz0khb0FnSfKh0GkhyrR2R3RrzcRhDckibrHtb9zmOvShQ3zBDcShq3SBqa
+Found 5 media candidate(s):
+  01. <video>: blob:https://api.atomics.ws/fd292c74-a20e-4d4f-b1db-d11c2321232d
+  02. <iframe>: https://api.stiven-king.com/storage.html
+  03. <a>: https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fapi.atomics.ws%2Fembed%2Fmovie%2F80646
+  04. <a>: https://vk.com/share.php?url=https%3A%2F%2Fapi.atomics.ws%2Fembed%2Fmovie%2F80646
+  05. <a>: https://connect.ok.ru/offer?url=https%3A%2F%2Fapi.atomics.ws%2Fembed%2Fmovie%2F80646
+
+Checking HTTP status of discovered URLs...
+  error: No connection adapters were found for 'blob:https://api.atomics.ws/fd292c74-a20e-4d4f-b1db-d11c2321232d' - blob:https://api.atomics.ws/fd292c74-a20e-4d4f-b1db-d11c2321232d
+  200 OK - https://api.stiven-king.com/storage.html
+  400 Bad Request - https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fapi.atomics.ws%2Fembed%2Fmovie%2F80646
+  418  - https://vk.com/share.php?url=https%3A%2F%2Fapi.atomics.ws%2Fembed%2Fmovie%2F80646
+  200  - https://connect.ok.ru/offer?url=https%3A%2F%2Fapi.atomics.ws%2Fembed%2Fmovie%2F80646
+  200 OK - https://hye1eaipby4w.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUMmXGKiyaYr0GKBQ/HiE9RmOwShq1RmL1zvLakrXpOrZvjBKpkGb5RGL1RryeSBXekpSfHB1eFBKezGQaRrOrkhA1khwrHtA9RGA1SvkvkGOrRhDcRhseOrZ1jmXpz2A4k2EcRiA3k2b3RpSfKmw9kBD2krSwRhDxSiA2zmLaOoA9RBq1kBw2RvR3FA==
+  200 OK - https://fazhzcezbdj.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUHm5wSWQIzBEuMBk1Fh90jBE3kBb5kvLGkGwrPC1vSi49RBD1kBE0RhRrHiE9RmOwShq1RmL1zvLakrXpOrZvjBKpkGb5RGL1RryeSBXekpSfHB1eFBKezGQaRrOrkhA1khwrHtA9RGA1SvkvkGOrRhDcRhseOrZ1jmXpz2A4k2EcRiA3k2b3RpSfKmw9kBD2krSwRhDxSiA2zmLa
+  200 OK - https://fazhzcezbdj.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUHm5wSWQIKvLuMBk1Fh9fKmw9kBD2krSwRhDxSiA2zmLaOoA9RBq1kBw2RvR3FnS4YmkwMv0xRhb1RBAcRaSfzB0xzrswkGbxzvypRvL2zmLrHiR9k2L3kBwGRvbaSmyeRmb2OrZJjmb5k2yvFhLazrz0khb0FnSfKh0GkhyrR2R3RrzcRhDckibrHtb9zmOvShQ3zBDcShq3SBqa
+Found 3 manifest(s):
+     1	  01. https://hye1eaipby4w.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUMmXGKiyaYr0GKBQ/HiE9RmOwShq1RmL1zvLakrXpOrZvjBKpkGb5RGL1RryeSBXekpSfHB1eFBKezGQaRrOrkhA1khwrHtA9RGA1SvkvkGOrRhDcRhseOrZ1jmXpz2A4k2EcRiA3k2b3RpSfKmw9kBD2krSwRhDxSiA2zmLaOoA9RBq1kBw2RvR3FA==
+     2	  02. https://fazhzcezbdj.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUHm5wSWQIzBEuMBk1Fh90jBE3kBb5kvLGkGwrPC1vSi49RBD1kBE0RhRrHiE9RmOwShq1RmL1zvLakrXpOrZvjBKpkGb5RGL1RryeSBXekpSfHB1eFBKezGQaRrOrkhA1khwrHtA9RGA1SvkvkGOrRhDcRhseOrZ1jmXpz2A4k2EcRiA3k2b3RpSfKmw9kBD2krSwRhDxSiA2zmLa
+     3	  03. https://fazhzcezbdj.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUHm5wSWQIKvLuMBk1Fh9fKmw9kBD2krSwRhDxSiA2zmLaOoA9RBq1kBw2RvR3FnS4YmkwMv0xRhb1RBAcRaSfzB0xzrswkGbxzvypRvL2zmLrHiR9k2L3kBwGRvbaSmyeRmb2OrZJjmb5k2yvFhLazrz0khb0FnSfKh0GkhyrR2R3RrzcRhDckibrHtb9zmOvShQ3zBDcShq3SBqa
+\nDownloading (1/3):   01. https://hye1eaipby4w.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUMmXGKiyaYr0GKBQ/HiE9RmOwShq1RmL1zvLakrXpOrZvjBKpkGb5RGL1RryeSBXekpSfHB1eFBKezGQaRrOrkhA1khwrHtA9RGA1SvkvkGOrRhDcRhseOrZ1jmXpz2A4k2EcRiA3k2b3RpSfKmw9kBD2krSwRhDxSiA2zmLaOoA9RBq1kBw2RvR3FA== -> /Users/tomkoptel/work/samples/nav3-recipes/scrapper/output/video_01.mp4
+Running: ffmpeg -y -headers 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36
+Origin: https://kinogo-go.tv
+Accept-Language: ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7
+Cookie: PHPSESSID=...; _ym_uid=...; _ym_d=...; _ym_isad=1
+Referer: https://kinogo-go.tv/
+' -i '  01. https://hye1eaipby4w.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUMmXGKiyaYr0GKBQ/HiE9RmOwShq1RmL1zvLakrXpOrZvjBKpkGb5RGL1RryeSBXekpSfHB1eFBKezGQaRrOrkhA1khwrHtA9RGA1SvkvkGOrRhDcRhseOrZ1jmXpz2A4k2EcRiA3k2b3RpSfKmw9kBD2krSwRhDxSiA2zmLaOoA9RBq1kBw2RvR3FA==' -c copy -bsf:a aac_adtstoasc /Users/tomkoptel/work/samples/nav3-recipes/scrapper/output/video_01.mp4
+\nDownloading (2/3):   02. https://fazhzcezbdj.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUHm5wSWQIzBEuMBk1Fh90jBE3kBb5kvLGkGwrPC1vSi49RBD1kBE0RhRrHiE9RmOwShq1RmL1zvLakrXpOrZvjBKpkGb5RGL1RryeSBXekpSfHB1eFBKezGQaRrOrkhA1khwrHtA9RGA1SvkvkGOrRhDcRhseOrZ1jmXpz2A4k2EcRiA3k2b3RpSfKmw9kBD2krSwRhDxSiA2zmLa -> /Users/tomkoptel/work/samples/nav3-recipes/scrapper/output/video_02.mp4
+Running: ffmpeg -y -headers 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36
+Origin: https://kinogo-go.tv
+Accept-Language: ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7
+Cookie: PHPSESSID=...; _ym_uid=...; _ym_d=...; _ym_isad=1
+Referer: https://kinogo-go.tv/
+' -i '  02. https://fazhzcezbdj.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUHm5wSWQIzBEuMBk1Fh90jBE3kBb5kvLGkGwrPC1vSi49RBD1kBE0RhRrHiE9RmOwShq1RmL1zvLakrXpOrZvjBKpkGb5RGL1RryeSBXekpSfHB1eFBKezGQaRrOrkhA1khwrHtA9RGA1SvkvkGOrRhDcRhseOrZ1jmXpz2A4k2EcRiA3k2b3RpSfKmw9kBD2krSwRhDxSiA2zmLa' -c copy -bsf:a aac_adtstoasc /Users/tomkoptel/work/samples/nav3-recipes/scrapper/output/video_02.mp4
+\nDownloading (3/3):   03. https://fazhzcezbdj.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUHm5wSWQIKvLuMBk1Fh9fKmw9kBD2krSwRhDxSiA2zmLaOoA9RBq1kBw2RvR3FnS4YmkwMv0xRhb1RBAcRaSfzB0xzrswkGbxzvypRvL2zmLrHiR9k2L3kBwGRvbaSmyeRmb2OrZJjmb5k2yvFhLazrz0khb0FnSfKh0GkhyrR2R3RrzcRhDckibrHtb9zmOvShQ3zBDcShq3SBqa -> /Users/tomkoptel/work/samples/nav3-recipes/scrapper/output/video_03.mp4
+Running: ffmpeg -y -headers 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36
+Origin: https://kinogo-go.tv
+Accept-Language: ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7
+Cookie: PHPSESSID=...; _ym_uid=...; _ym_d=...; _ym_isad=1
+Referer: https://kinogo-go.tv/
+' -i '  03. https://fazhzcezbdj.xh8007l.ws/x-en-x/khQ3kBL3Ya8cFX8xR18akn8cFC8xRa8xRn9WsbIAyhShbn9SkXJnkEE0ya5IqhAUHm5wSWQIKvLuMBk1Fh9fKmw9kBD2krSwRhDxSiA2zmLaOoA9RBq1kBw2RvR3FnS4YmkwMv0xRhb1RBAcRaSfzB0xzrswkGbxzvypRvL2zmLrHiR9k2L3kBwGRvbaSmyeRmb2OrZJjmb5k2yvFhLazrz0khb0FnSfKh0GkhyrR2R3RrzcRhDckibrHtb9zmOvShQ3zBDcShq3SBqa' -c copy -bsf:a aac_adtstoasc /Users/tomkoptel/work/samples/nav3-recipes/scrapper/output/video_03.mp4
+\nDone. Outputs (if successful) in: /Users/tomkoptel/work/samples/nav3-recipes/scrapper/output
