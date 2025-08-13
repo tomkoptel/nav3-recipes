@@ -95,7 +95,7 @@ set +e
   "${COOKIE_ARGS[@]}" \
   --save-html "$SCRIPT_DIR/last_page.html" \
   --check-status \
-  | tee "$SCAN_TXT"
+  > "$SCAN_TXT" 2>&1
 DISCOVER_RC=$?
 set -e
 
@@ -137,8 +137,7 @@ if [[ ! -s "$MANIFESTS_TXT" ]]; then
 fi
 
 COUNT=$(wc -l < "$MANIFESTS_TXT" | tr -d ' ')
-echo "Found $COUNT manifest(s):"
-nl -ba "$MANIFESTS_TXT"
+echo "Found $COUNT manifest(s). See $MANIFESTS_TXT"
 
 if [[ $SNIFF_ONLY -eq 1 ]]; then
   echo "Sniff-only mode: not downloading. Manifests saved to $MANIFESTS_TXT"
@@ -190,18 +189,19 @@ fi
 i=1
 while IFS= read -r MURL; do
   OUT_FILE="$OUT_DIR/video_$(printf '%02d' "$i").mp4"
-  echo "\nDownloading ($i/$COUNT): $MURL -> $OUT_FILE"
+  echo "Downloading ($i/$COUNT) -> $OUT_FILE"
   set +e
   "$PY_BIN" "$SCRIPT_DIR/downloader.py" \
     --url "$MURL" \
     --output "$OUT_FILE" \
-    "${DL_ARGS[@]}"
+    "${DL_ARGS[@]}" \
+    2>> "$OUT_DIR/download.log"
   RC=$?
   set -e
   if [[ $RC -ne 0 ]]; then
-    echo "Download failed for $MURL (exit $RC)" >&2
+    echo "Download failed for $MURL (exit $RC). See $OUT_DIR/download.log and $OUT_FILE.log" >&2
   fi
   i=$((i+1))
 done < "$MANIFESTS_TXT"
 
-echo "\nDone. Outputs (if successful) in: $OUT_DIR"
+echo "Done. Outputs in: $OUT_DIR (logs: $OUT_DIR/download.log)"
