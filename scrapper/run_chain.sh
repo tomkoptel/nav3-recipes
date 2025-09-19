@@ -88,14 +88,20 @@ fi
 # Discover manifests with headless browser
 echo "Discovering manifests from: $URL"
 set +e
-"$PY_BIN" "$SCRIPT_DIR/scrape_site.py" \
-  --url "$URL" \
-  --use-browser --find-manifests \
-  "${HDR_ARGS[@]}" \
-  "${COOKIE_ARGS[@]}" \
-  --save-html "$SCRIPT_DIR/last_page.html" \
-  --check-status \
-  > "$SCAN_TXT" 2>&1
+CMD=(
+  "$PY_BIN" "$SCRIPT_DIR/scrape_site.py"
+  --url "$URL"
+  --use-browser --find-manifests
+  "${HDR_ARGS[@]}"
+)
+if (( ${#COOKIE_ARGS[@]:-0} > 0 )); then
+  CMD+=("${COOKIE_ARGS[@]}")
+fi
+CMD+=(
+  --save-html "$SCRIPT_DIR/last_page.html"
+  --check-status
+)
+"${CMD[@]}" > "$SCAN_TXT" 2>&1
 DISCOVER_RC=$?
 set -e
 
@@ -106,13 +112,19 @@ fi
 
 # Extract manifest URLs from scan output (strip leading numbering like "  01. ")
 awk '
-  BEGIN { OFS="" }
+  BEGIN { OFS=""; inlist=0 }
   /^Detected [0-9]+ manifest URL\(s\):/ { inlist=1; next }
-  inlist && /^[[:space:]]*[0-9]+\./ {
-    line=$0
-    sub(/^[[:space:]]*[0-9]+\.[[:space:]]+/, "", line)
-    print line
-    next
+  {
+    if (inlist) {
+      if ($0 ~ /^[[:space:]]*[0-9]+\./) {
+        line=$0
+        sub(/^[[:space:]]*[0-9]+\.[[:space:]]+/, "", line)
+        print line
+        next
+      } else {
+        inlist=0
+      }
+    }
   }
 ' "$SCAN_TXT" > "$MANIFESTS_TXT" || true
 
@@ -144,18 +156,13 @@ if [[ $SNIFF_ONLY -eq 1 ]]; then
   exit 0
 fi
 
-# Compute Origin header (prefer referer origin; else page origin)
-ORIGIN=$( "$PY_BIN" - "$REFERER" "$URL" <<'PY'
+# Compute Origin header from the page URL's origin (more reliable for embed players)
+ORIGIN=$( "$PY_BIN" - "$URL" <<'PY'
 import sys
 from urllib.parse import urlparse
-ref = sys.argv[1]
-page = sys.argv[2]
-use = ref or page
-p = urlparse(use)
-if p.scheme and p.hostname:
-  print(f"{p.scheme}://{p.hostname}")
-else:
-  print("")
+page = sys.argv[1]
+p = urlparse(page)
+print(f"{p.scheme}://{p.hostname}" if p.scheme and p.hostname else "")
 PY
 )
 
@@ -166,6 +173,9 @@ fi
 DL_ARGS+=("--header" "Accept-Language: $LANG_HDR")
 if [[ -n "$REFERER" ]]; then
   DL_ARGS+=("--referer" "$REFERER")
+else
+  # Default Referer to the page URL when not provided
+  DL_ARGS+=("--referer" "$URL")
 fi
 if [[ -n "$COOKIE" ]]; then
   DL_ARGS+=("--cookie" "$COOKIE")
@@ -173,6 +183,10 @@ fi
 if [[ $TRANSCODE -eq 1 ]]; then
   DL_ARGS+=("--transcode")
 fi
+DL_ARGS+=("--header" "Accept: */*")
+DL_ARGS+=("--header" "Sec-Fetch-Site: cross-site")
+DL_ARGS+=("--header" "Sec-Fetch-Mode: cors")
+DL_ARGS+=("--header" "Sec-Fetch-Dest: empty")
 
 if [[ $DOWNLOAD -ne 1 ]]; then
   echo "Dry-run: showing planned download commands (pass --download to execute):"
