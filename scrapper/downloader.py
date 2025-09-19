@@ -69,7 +69,8 @@ def draw_progress(prefix: str, percent: Optional[float], elapsed_s: float, total
     print("\r" + line, end="", flush=True)
 
 
-def ffprobe_duration(url: str, headers: Dict[str, str]) -> Optional[float]:
+def ffprobe_info(url: str, headers: Dict[str, str]) -> Optional[dict]:
+    """Return ffprobe JSON info for the URL, or None if probing fails."""
     if shutil.which("ffprobe") is None:
         return None
     ff_headers = build_headers_blob(headers) if headers else ""
@@ -89,17 +90,20 @@ def ffprobe_duration(url: str, headers: Dict[str, str]) -> Optional[float]:
     try:
         proc = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
         data = json.loads(proc.stdout.decode("utf-8", errors="ignore") or "{}")
-        # Prefer format.duration, fallback to first video stream duration
-        dur_s = None
-        if "format" in data and data["format"].get("duration"):
-            dur_s = float(data["format"]["duration"])
-        if not dur_s:
-            for st in data.get("streams", []):
-                if st.get("codec_type") == "video" and st.get("duration"):
-                    dur_s = float(st["duration"])
-                    break
-        if dur_s and dur_s > 0:
-            return dur_s
+        return data
+    except Exception:
+        return None
+
+
+def extract_total_duration_seconds(info: Optional[dict]) -> Optional[float]:
+    if not info:
+        return None
+    try:
+        if info.get("format", {}).get("duration"):
+            return float(info["format"]["duration"])
+        for st in info.get("streams", []):
+            if st.get("codec_type") == "video" and st.get("duration"):
+                return float(st["duration"])
     except Exception:
         return None
     return None
@@ -110,10 +114,25 @@ def run_ffmpeg_download(url: str, output: str, headers: Dict[str, str], copy_cod
         print("ffmpeg not found on PATH. Install it (e.g., on macOS: brew install ffmpeg)", file=sys.stderr)
         return 2
 
+    # Ensure some browser-ish defaults
+    if "Accept" not in headers:
+        headers["Accept"] = "*/*"
+
     ff_headers = build_headers_blob(headers) if headers else ""
 
-    # Probe duration for progress
-    total_s = ffprobe_duration(url, headers)
+    # Probe streams and duration for better defaults
+    info = ffprobe_info(url, headers)
+    total_s = extract_total_duration_seconds(info)
+    audio_codecs: List[str] = []
+    if info:
+        try:
+            audio_codecs = [
+                st.get("codec_name")
+                for st in info.get("streams", [])
+                if st.get("codec_type") == "audio" and st.get("codec_name")
+            ]
+        except Exception:
+            audio_codecs = []
 
     args: List[str] = [
         "ffmpeg",
@@ -129,8 +148,18 @@ def run_ffmpeg_download(url: str, output: str, headers: Dict[str, str], copy_cod
     # Progress output to stdout
     args.extend(["-progress", "pipe:1", "-loglevel", "error", "-stats_period", "0.5"])  # keep output minimal
 
+    # Decide codecs/bitstream filters
+    output_lower = output.lower()
+    output_is_mp4_like = any(output_lower.endswith(ext) for ext in (".mp4", ".m4v", ".mov"))
     if copy_codecs:
-        args.extend(["-c", "copy", "-bsf:a", "aac_adtstoasc"])  # remux audio where needed
+        if output_is_mp4_like and any(ac == "opus" for ac in audio_codecs):
+            # MP4 cannot hold Opus reliably; transcode audio while copying video
+            args.extend(["-c:v", "copy", "-c:a", "aac", "-b:a", "160k"])
+        else:
+            args.extend(["-c", "copy"])  # pure remux
+            # Only apply ADTS->ASC when AAC into MP4-like containers
+            if output_is_mp4_like and any(ac == "aac" for ac in audio_codecs):
+                args.extend(["-bsf:a", "aac_adtstoasc"])
 
     # Output
     args.append(output)
